@@ -39,33 +39,42 @@ flowchart LR
 
 ## Repository Structure
 
+Team work is organized so each notebook lives in its own folder with the dataset it uses.
+
 ```
 ML-Project/
 ├── Lab01/
 │   ├── Lab 1.ipynb                              # Section: data preprocessing (Titanic)
 │   ├── Titanic.csv
 │   └── team/
-│       ├── preprocessing.ipynb                  # Team: preprocessing (Breast Cancer Wisconsin)
-│       └── data.csv
+│       └── preprocessing/
+│           ├── preprocessing.ipynb              # Team: preprocessing (Breast Cancer Wisconsin)
+│           └── data.csv
 ├── Lab02/
 │   ├── lab2-HOUSEPRICE_LinearRegression.ipynb   # Section: linear regression (King County)
 │   ├── kc_house_data.csv
 │   └── team/
-│       ├── pre_processing.ipynb                 # Team: preprocessing & EDA (Breast Cancer Wisconsin)
-│       ├── USA_Housing_LinearRegression.ipynb   # Team: simple linear regression (Breast Cancer Wisconsin)
-│       ├── data.csv
-│       ├── USA_Housing.csv
-│       └── BIKE DETAILS.csv
+│       ├── USA_Housing/
+│       │   ├── USA_Housing_LinearRegression.ipynb   # Team: linear regression (USA Housing)
+│       │   └── USA_Housing.csv
+│       ├── breast_cancer_preprocessing/
+│       │   ├── pre_processing.ipynb             # Team: preprocessing & EDA (Breast Cancer Wisconsin)
+│       │   └── data.csv
+│       └── breast_cancer_linear_regression/
+│           ├── linear_regression.ipynb          # Team: simple linear regression (Breast Cancer Wisconsin)
+│           └── data.csv
 ├── Lab03/
 │   ├── HOUSEPRICE_multiple_Regeression.ipynb    # Section: multiple linear regression (King County)
 │   ├── Polynomial_Regression2.ipynb             # Section: polynomial regression (Insurance)
 │   ├── kc_house_data.csv
 │   ├── insurance.csv
 │   └── team/
-│       ├── multi_features.ipynb                 # Team: multiple linear regression (Breast Cancer Wisconsin)
-│       ├── Polynomial.ipynb                     # Team: polynomial regression (Breast Cancer Wisconsin)
-│       ├── data.csv
-│       └── BIKE DETAILS.csv
+│       ├── multiple_linear_regression/
+│       │   ├── multi_features.ipynb             # Team: multiple linear regression (Breast Cancer Wisconsin)
+│       │   └── data.csv
+│       └── polynomial_regression/
+│           ├── Polynomial.ipynb                 # Team: polynomial regression (Breast Cancer Wisconsin)
+│           └── data.csv
 ├── Lab04/
 │   ├── Logistic Regression.ipynb                # Binary classification (Breast Cancer Wisconsin)
 │   └── data.csv
@@ -87,12 +96,13 @@ ML-Project/
 
 - **Section notebook (`lab2-HOUSEPRICE_LinearRegression.ipynb`)** — simple linear regression on King County house sales (section material).
 
-**Team notebooks (`team/`, using `data.csv` — Breast Cancer Wisconsin):**
+**Team notebooks (`team/`):**
 
-| Notebook | Features / Target | Task |
+| Folder / Notebook | Dataset | Task |
 |---|---|---|
-| `team/pre_processing.ipynb` | `diagnosis` + measurement features | Preprocessing and EDA (inspection, cleaning, encoding, distributions, scatter plots) |
-| `team/USA_Housing_LinearRegression.ipynb` | `radius_mean` → `area_mean` | Simple linear regression with EDA, train/test split, fitted model, MAE/MSE/RMSE, R² |
+| `USA_Housing/USA_Housing_LinearRegression.ipynb` | `USA_Housing.csv` | Simple linear regression (original team work, kept as-is) |
+| `breast_cancer_preprocessing/pre_processing.ipynb` | `data.csv` (Breast Cancer Wisconsin) | Preprocessing and EDA (inspection, cleaning, encoding, distributions, scatter plots) |
+| `breast_cancer_linear_regression/linear_regression.ipynb` | `data.csv` (Breast Cancer Wisconsin) | Simple linear regression (`radius_mean → area_mean`) with EDA, split, model, MAE/MSE/RMSE, R² |
 
 The team notebooks follow the same lab workflow taught in section: load/inspect, clean, EDA, train/test split, `LinearRegression`, and evaluation (MAE/MSE/RMSE/R²).
 
@@ -102,10 +112,10 @@ The team notebooks follow the same lab workflow taught in section: load/inspect,
 
 **Team notebooks (`team/`, using `data.csv` — Breast Cancer Wisconsin):**
 
-| Notebook | Approach | Features / Target |
+| Folder / Notebook | Approach | Features / Target |
 |---|---|---|
-| `team/multi_features.ipynb` | Multiple linear regression | `radius_mean`, `texture_mean`, `perimeter_mean` → `area_mean` |
-| `team/Polynomial.ipynb` | Polynomial regression (degree 3) | `radius_mean`, `texture_mean`, `perimeter_mean`, `smoothness_mean` → `area_mean` |
+| `multiple_linear_regression/multi_features.ipynb` | Multiple linear regression | `radius_mean`, `texture_mean`, `perimeter_mean` → `area_mean` |
+| `polynomial_regression/Polynomial.ipynb` | Polynomial regression (degree 3) | `radius_mean`, `texture_mean`, `perimeter_mean`, `smoothness_mean` → `area_mean` |
 
 - **Multiple regression:** load/select features, train/test split, fit `LinearRegression`, inspect coefficients, compare actual vs. predicted, evaluate with MSE/R².
 - **Polynomial regression:** select features, train/test split, scale with `StandardScaler`, expand with `PolynomialFeatures`, fit `LinearRegression`, evaluate with MAE and R².
