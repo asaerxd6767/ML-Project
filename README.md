@@ -17,12 +17,12 @@ This repository is maintained by a six-member team as part of the Machine Learni
 
 The work is organized by lab, with each notebook documenting its own problem statement, dataset, methodology, and evaluation. Labs 01–03 focus on regression; Labs 04–05 move into classification.
 
-> **Progression at a glance** — the labs build on each other, from raw data cleaning through regression to classification and model tuning:
+> **Progression at a glance** — the labs build on each other, from raw data cleaning through regression to classification and model tuning. Section notebooks follow the lecture datasets; team notebooks in Labs 01–03 use the Breast Cancer Wisconsin dataset (`data.csv`) to practice the same techniques.
 
 ```mermaid
 flowchart LR
-    A["Lab 01<br/>Data Preprocessing<br/><i>Titanic</i>"] --> B["Lab 02<br/>Linear Regression<br/><i>Housing · Bike</i>"]
-    B --> C["Lab 03<br/>Multiple &amp; Polynomial<br/>Regression<br/><i>Housing · Insurance · Bike</i>"]
+    A["Lab 01<br/>Data Preprocessing<br/><i>Titanic / Breast Cancer</i>"] --> B["Lab 02<br/>Simple Linear Regression<br/><i>Housing / Breast Cancer</i>"]
+    B --> C["Lab 03<br/>Multiple &amp; Polynomial<br/>Regression<br/><i>Housing / Breast Cancer</i>"]
     C --> D["Lab 04<br/>Logistic Regression<br/><i>Breast Cancer</i>"]
     D --> E["Lab 05<br/>Decision Trees &amp; Ensembles<br/><i>Car Evaluation</i>"]
 ```
@@ -42,27 +42,32 @@ flowchart LR
 ```
 ML-Project/
 ├── Lab01/
-│   ├── Lab 1.ipynb                              # Data preprocessing on the Titanic dataset
-│   └── Titanic.csv
+│   ├── Lab 1.ipynb                              # Section: data preprocessing (Titanic)
+│   ├── Titanic.csv
+│   └── team/
+│       ├── preprocessing.ipynb                  # Team: preprocessing (Breast Cancer Wisconsin)
+│       └── data.csv
 ├── Lab02/
-│   ├── lab2-HOUSEPRICE_LinearRegression.ipynb   # King County house price model
+│   ├── lab2-HOUSEPRICE_LinearRegression.ipynb   # Section: linear regression (King County)
 │   ├── kc_house_data.csv
 │   └── team/
-│       ├── pre_processing.ipynb                 # Motorcycle sales preprocessing
-│       ├── USA_Housing_LinearRegression.ipynb   # USA housing price model
+│       ├── pre_processing.ipynb                 # Team: preprocessing & EDA (Breast Cancer Wisconsin)
+│       ├── USA_Housing_LinearRegression.ipynb   # Team: simple linear regression (Breast Cancer Wisconsin)
+│       ├── data.csv
 │       ├── USA_Housing.csv
 │       └── BIKE DETAILS.csv
 ├── Lab03/
-│   ├── HOUSEPRICE_multiple_Regeression.ipynb    # Multiple linear regression on King County
-│   ├── Polynomial_Regression2.ipynb             # Polynomial regression on medical insurance
+│   ├── HOUSEPRICE_multiple_Regeression.ipynb    # Section: multiple linear regression (King County)
+│   ├── Polynomial_Regression2.ipynb             # Section: polynomial regression (Insurance)
 │   ├── kc_house_data.csv
 │   ├── insurance.csv
 │   └── team/
-│       ├── multi_features.ipynb                 # Multiple regression on bike sales
-│       ├── Polynomial.ipynb                     # Polynomial regression on bike sales
+│       ├── multi_features.ipynb                 # Team: multiple linear regression (Breast Cancer Wisconsin)
+│       ├── Polynomial.ipynb                     # Team: polynomial regression (Breast Cancer Wisconsin)
+│       ├── data.csv
 │       └── BIKE DETAILS.csv
 ├── Lab04/
-│   ├── Logistic Regression.ipynb                # Binary classification on breast cancer data
+│   ├── Logistic Regression.ipynb                # Binary classification (Breast Cancer Wisconsin)
 │   └── data.csv
 ├── Lab05/
 │   ├── decision_tree_classifier_tutorial.ipynb  # Decision trees, ensembles, and tuning
@@ -73,88 +78,39 @@ ML-Project/
 
 ## Labs
 
-### Lab 01 — Data Preprocessing (Titanic)
+### Lab 01 — Data Preprocessing
 
-Foundations of cleaning a raw dataset before any model is fitted:
+- **Section notebook (`Lab 1.ipynb`)** — preprocessing on the Titanic dataset (as covered in the section): median/mode imputation, dropping `Cabin`, one-hot encoding, train/test split, and scaling.
+- **Team notebook (`team/preprocessing.ipynb`)** — the same preprocessing workflow applied to `data.csv` (Breast Cancer Wisconsin, 569 rows × 33 columns). **Task:** clean unused columns (`id`, `Unnamed: 32`), check missing/duplicate values, encode `diagnosis` (`M → 0`, `B → 1`), split into train/test sets, and scale features with `StandardScaler`.
 
-- Handling missing values (median imputation, mode imputation, column removal)
-- Encoding categorical variables with one-hot encoding (`get_dummies`)
-- Splitting data into training and testing sets
-- Standardizing numeric features with `StandardScaler`
+### Lab 02 — Simple Linear Regression
 
-### Lab 02 — Linear Regression
+- **Section notebook (`lab2-HOUSEPRICE_LinearRegression.ipynb`)** — simple linear regression on King County house sales (section material).
 
-Applied regression modeling across three datasets:
+**Team notebooks (`team/`, using `data.csv` — Breast Cancer Wisconsin):**
 
-| Notebook | Dataset | Task |
+| Notebook | Features / Target | Task |
 |---|---|---|
-| `lab2-HOUSEPRICE_LinearRegression.ipynb` | King County house sales | Predict house `price` from features such as living area and grade |
-| `team/USA_Housing_LinearRegression.ipynb` | USA Housing | Predict `Price` from average area income and related features |
-| `team/pre_processing.ipynb` | Motorcycle sales | Clean and explore the dataset ahead of sales prediction |
+| `team/pre_processing.ipynb` | `diagnosis` + measurement features | Preprocessing and EDA (inspection, cleaning, encoding, distributions, scatter plots) |
+| `team/USA_Housing_LinearRegression.ipynb` | `radius_mean` → `area_mean` | Simple linear regression with EDA, train/test split, fitted model, MAE/MSE/RMSE, R² |
 
-Common workflow across the lab:
-
-1. **Data loading & inspection** — `shape`, `head`, `info`, `describe`
-2. **Cleaning** — dropping unnecessary columns, checking nulls
-3. **Exploratory Data Analysis** — distributions, boxplots, scatter plots, correlation heatmaps
-4. **Feature engineering** — outlier removal via IQR, extracting month/year from dates
-5. **Train/test split** — held-out evaluation sets
-6. **Modeling** — `LinearRegression` from scikit-learn
-7. **Evaluation** — MAE, MSE, RMSE, and R² (`score`)
+The team notebooks follow the same lab workflow taught in section: load/inspect, clean, EDA, train/test split, `LinearRegression`, and evaluation (MAE/MSE/RMSE/R²).
 
 ### Lab 03 — Multiple & Polynomial Regression
 
-Extends the regression work with richer feature handling and non-linear models.
+- **Section notebooks** — the lecture material: `HOUSEPRICE_multiple_Regeression.ipynb` (King County multiple regression) and `Polynomial_Regression2.ipynb` (insurance polynomial regression).
 
-#### `HOUSEPRICE_multiple_Regeression.ipynb` — Multiple Linear Regression
+**Team notebooks (`team/`, using `data.csv` — Breast Cancer Wisconsin):**
 
-Predicts King County house `price` from **19 features** (bedrooms, bathrooms, square footage, grade, location, etc.) on `kc_house_data.csv` (21,613 rows × 21 columns).
-
-- Drops the `date` column, then splits 70/30 (`random_state=101`)
-- Fits `LinearRegression` and inspects the intercept and per-feature coefficients
-- Compares **Actual vs. Predicted** prices side by side
-
-| Metric | Value |
-|---|---|
-| R² (train) | 0.70 |
-| R² (test) | 0.71 |
-| MAE | 126,051.39 |
-| MSE | 41,054,725,150.16 |
-
-#### `Polynomial_Regression2.ipynb` — Polynomial Regression
-
-Predicts medical `charges` from the insurance dataset (`insurance.csv`, 1,338 rows) using a non-linear model.
-
-- Encodes categorical columns (`sex`, `smoker`, `region`) to numeric
-- Splits 75/25 (`random_state=1`) and scales with `StandardScaler`
-- Expands features with `PolynomialFeatures(degree=3)`, then fits `LinearRegression`
-
-| Metric | Value |
-|---|---|
-| R² (train) | 0.856 |
-| R² (test) | 0.836 |
-| MAE (train) | 2,765.40 |
-| MAE (test) | 2,767.14 |
-
-#### `team/` — Bike sales regression
-
-Two team notebooks apply the same regression techniques to `BIKE DETAILS.csv` (1,061 rows):
-
-| Notebook | Approach | Result |
+| Notebook | Approach | Features / Target |
 |---|---|---|
-| `multi_features.ipynb` | Multiple linear regression on `year`, `km_driven`, and `ex_showroom_price` | Test R² = 0.86; MSE = 227,671,573.86 |
-| `Polynomial.ipynb` | Encodes `seller_type`/`owner`, imputes missing prices, degree-3 polynomial features | Train R² = 0.80; test R² = −16.14 (severe overfitting) |
+| `team/multi_features.ipynb` | Multiple linear regression | `radius_mean`, `texture_mean`, `perimeter_mean` → `area_mean` |
+| `team/Polynomial.ipynb` | Polynomial regression (degree 3) | `radius_mean`, `texture_mean`, `perimeter_mean`, `smoothness_mean` → `area_mean` |
 
-> The degree-3 bike model is retained for comparison: its negative test R² demonstrates how high-degree polynomials can generalize poorly without regularization or cross-validation.
+- **Multiple regression:** load/select features, train/test split, fit `LinearRegression`, inspect coefficients, compare actual vs. predicted, evaluate with MSE/R².
+- **Polynomial regression:** select features, train/test split, scale with `StandardScaler`, expand with `PolynomialFeatures`, fit `LinearRegression`, evaluate with MAE and R².
 
-#### Lab 03 workflow
-
-1. **Data loading** — read the CSV and inspect structure
-2. **Encoding** — map categorical values to numeric codes
-3. **Split & scale** — train/test split followed by `StandardScaler`
-4. **Feature expansion** — polynomial features to capture non-linearity
-5. **Modeling** — `LinearRegression` over the transformed feature space
-6. **Evaluation** — MAE and R² for both train and test sets
+> **Why `area_mean` as a regression target?** The session taught regression (predicting a continuous value). Using `area_mean` keeps the task as regression while practicing on the same breast cancer dataset used in Lab 04.
 
 ### Lab 04 — Logistic Regression (Breast Cancer Diagnosis)
 
@@ -210,14 +166,13 @@ The tuned decision tree trains at 0.9327 vs. 0.9422 on test data, so it shows no
 
 ## Models & Metrics
 
-### Regression
+### Regression (team, Breast Cancer Wisconsin)
 
-| Model | Lab | Dataset (rows) | Test R² | Test MAE |
-|---|---|---|---|---|
-| Single-feature Linear Regression | 02 | King County | — | — |
-| Multiple Linear Regression | 03 | King County (21,613) | 0.71 | 126,051.39 |
-| Polynomial Regression (deg. 3) | 03 | Insurance (1,338) | 0.84 | 2,767.14 |
-| Multiple Linear Regression | 03 | Bike sales (1,061) | 0.86 | — |
+| Model | Lab | Dataset (rows) | Target / Notes |
+|---|---|---|---|
+| Simple Linear Regression | 02 (team) | Breast Cancer (569) | `radius_mean` → `area_mean` (R² ≈ 0.977 test) |
+| Multiple Linear Regression | 03 (team) | Breast Cancer (569) | 3 features → `area_mean` (R² ≈ 0.977 test) |
+| Polynomial Regression (deg. 3) | 03 (team) | Breast Cancer (569) | 4 features → `area_mean` (R² ≈ 0.998 test) |
 
 ### Classification
 
@@ -268,6 +223,7 @@ Then open any notebook under `Lab01/` through `Lab05/`. Datasets are stored alon
 
 > **Reproducibility notes**
 > - `Lab04/Logistic Regression.ipynb` reads its CSV from a machine-specific absolute path (`C:\Users\LOQ\Downloads\archive (3)\data.csv`). Change it to `pd.read_csv("data.csv")` to use the repository copy.
+- Team notebooks in Labs 01–03 use the same `data.csv` (Breast Cancer Wisconsin) as Lab 04. Each team notebook includes a short dataset/task definition at the top and keeps the technique taught in that lab. Section notebooks are kept as delivered in the lecture/section.
 > - `Lab05/decision_tree_classifier_tutorial.ipynb` contains Google Colab mount/`cd` cells and in-notebook `!pip install` calls. Skip those cells locally (or guard them) and rely on `requirements.txt`.
 > - Rendering the tree diagrams in Lab 05 requires the Graphviz **system** executable (`dot`) in addition to the Python package.
 
