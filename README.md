@@ -174,6 +174,10 @@ The tuned decision tree trains at 0.9327 vs. 0.9422 on test data, so it shows no
 
 > **Note:** SMOTE-resampled arrays are computed but the reported models are fitted on the original training split. Re-running the comparison with `X_train_resampled` / `y_train_resampled` would make the balancing step effective.
 
+### Lab 06 — Naive Bayes and K-Nearest Neighbors
+
+[Open the Lab 06 notebook](Lab06/Naive%20Bayes%20and%20KNN.ipynb) and run all cells. It reads `Lab04/data.csv`, compares Gaussian Naive Bayes and scaled KNN on a shared test split, and uses five-fold cross-validation on the training split to select the number of neighbors.
+
 ## Models & Metrics
 
 ### Regression (team, Breast Cancer Wisconsin)
