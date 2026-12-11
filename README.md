@@ -270,7 +270,7 @@ This project was designed, implemented, and reviewed by a team of six contributo
 | **Habiba Mahmoud** | [@habibamahmoud13](https://github.com/habibamahmoud13) | Dataset sourcing and preprocessing |
 | **Mostafa Aiman** | [@mostafaelwazzany](https://github.com/mostafaelwazzany) | Exploratory data analysis and visualization |
 | **Sara Ahmed** | [@Sarsoour](https://github.com/Sarsoour) | Lab 03 modeling and preprocessing |
-| **Akaber Ahmed** | — | Data cleaning and documentation |
+| **Akaber Ahmed** | [@ahmedakaber](https://github.com/ahmedakaber6-coder) | Data cleaning and documentation |
 | **Steven Mounir** | — | Model evaluation and reporting |
 
 
@@ -286,7 +286,7 @@ The project’s commit history is summarized below by contributor, linked GitHub
 | <img src="https://github.com/habibamahmoud13.png" width="80" alt="Habiba Mahmoud's GitHub avatar" /> | [@habibamahmoud13](https://github.com/habibamahmoud13) | ![Habiba's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Ahabibamahmoud13&query=%24.total_count&label=commits) |
 | <img src="https://github.com/asaerxd6767.png" width="80" alt="Asser Mohammed's GitHub avatar" /> | [@asaerxd6767](https://github.com/asaerxd6767) | ![Asser's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Aasaerxd6767&query=%24.total_count&label=commits) |
 | <img src="https://github.com/Sarsoour.png" width="80" alt="Sara Ahmed's GitHub avatar" /> | [@Sarsoour](https://github.com/Sarsoour) | ![Sara's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253ASarsoour&query=%24.total_count&label=commits) |
-| **Akaber Ahmed** | — | No linked GitHub profile to attribute commits |
+| <img src="https://github.com/ahmedakaber6-coder.png" width="80" alt="Akaber ahmed's GitHub avatar" /> | [@ahmedakaber6-coder](https://github.com/ahmedakaber6-coder) | ![Mostafa's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253ahmedakaber6-coder&query=%24.total_count&label=commits) |
 | **Steven Mounir** | — | No linked GitHub profile to attribute commits |
 
 *Coursework repository for the Machine Learning practical track.*
