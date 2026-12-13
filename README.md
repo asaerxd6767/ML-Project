@@ -6,7 +6,7 @@ A collaborative university coursework repository for the **Machine Learning** pr
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-Data-150458?logo=pandas&logoColor=white)
-![Labs](https://img.shields.io/badge/labs-1%20%E2%80%93%205-success)
+![Labs](https://img.shields.io/badge/labs-01%20%E2%80%93%2007-success)
 ![License](https://img.shields.io/badge/use-coursework-lightgrey)
 
 ---
@@ -15,16 +15,25 @@ A collaborative university coursework repository for the **Machine Learning** pr
 
 This repository is maintained by a six-member team as part of the Machine Learning practical course. Each lab applies the concepts covered in the lectures — learning paradigms, preprocessing, feature scaling, and supervised learning — to real-world datasets.
 
-The work is organized by lab, with each notebook documenting its own problem statement, dataset, methodology, and evaluation. Labs 01–03 focus on regression; Labs 04–05 move into classification.
+The work is split into two parallel tracks:
 
-> **Progression at a glance** — the labs build on each other, from raw data cleaning through regression to classification and model tuning. Section notebooks follow the lecture datasets; team notebooks in Labs 01–03 use the Breast Cancer Wisconsin dataset (`data.csv`) to practice the same techniques.
+- **`section/`** — the notebooks delivered in the section (Labs 01–07), kept with their original lecture datasets: Titanic, King County housing, insurance, Iris, Car Evaluation, Adult Income, and Breast Cancer.
+- **`team_project/`** — the team's own solutions for each lab, with a shared dataset store:
+  - `team_project/data_regression/` — Breast Cancer Wisconsin data used by the regression notebooks.
+  - `team_project/data_classification/` — Breast Cancer Wisconsin and Crop Recommendation data used by the classification notebooks.
+
+Labs 01–03 focus on regression; Labs 04–07 move into classification, model tuning, and comparison.
+
+> **Progression at a glance** — the labs build on each other, from raw data cleaning through regression to classification, model tuning, and support vector machines.
 
 ```mermaid
 flowchart LR
-    A["Lab 01<br/>Data Preprocessing<br/><i>Titanic / Breast Cancer</i>"] --> B["Lab 02<br/>Simple Linear Regression<br/><i>Housing / Breast Cancer</i>"]
-    B --> C["Lab 03<br/>Multiple &amp; Polynomial<br/>Regression<br/><i>Housing / Breast Cancer</i>"]
-    C --> D["Lab 04<br/>Logistic Regression<br/><i>Breast Cancer</i>"]
-    D --> E["Lab 05<br/>Decision Trees &amp; Ensembles<br/><i>Car Evaluation</i>"]
+    A["Lab 01<br/>Data Preprocessing<br/><i>Titanic</i>"] --> B["Lab 02<br/>Simple Linear Regression<br/><i>King County Housing</i>"]
+    B --> C["Lab 03<br/>Multiple &amp; Polynomial<br/>Regression<br/><i>Housing / Insurance</i>"]
+    C --> D["Lab 04<br/>Logistic Regression<br/><i>Iris / Breast Cancer / Crop</i>"]
+    D --> E["Lab 05<br/>Decision Trees<br/><i>Car Evaluation / Breast Cancer / Crop</i>"]
+    E --> F["Lab 06<br/>Naive Bayes &amp; KNN<br/><i>Adult / Breast Cancer / Crop</i>"]
+    F --> G["Lab 07<br/>Support Vector Machines<br/><i>Breast Cancer / Crop</i>"]
 ```
 
 ## Course Information
@@ -39,163 +48,216 @@ flowchart LR
 
 ## Repository Structure
 
-Team work is organized so each notebook lives in its own folder with the dataset it uses.
-
 ```
 ML-Project/
-├── Lab01/
-│   ├── Lab 1.ipynb                              # Section: data preprocessing (Titanic)
-│   ├── Titanic.csv
-│   └── team/
-│       └── preprocessing/
-│           ├── preprocessing.ipynb              # Team: preprocessing (Breast Cancer Wisconsin)
-│           └── data.csv
-├── Lab02/
-│   ├── lab2-HOUSEPRICE_LinearRegression.ipynb   # Section: linear regression (King County)
-│   ├── kc_house_data.csv
-│   └── team/
-│       ├── USA_Housing/
-│       │   ├── USA_Housing_LinearRegression.ipynb   # Team: linear regression (USA Housing)
-│       │   └── USA_Housing.csv
-│       ├── breast_cancer_preprocessing/
-│       │   ├── pre_processing.ipynb             # Team: preprocessing & EDA (Breast Cancer Wisconsin)
-│       │   └── data.csv
-│       └── breast_cancer_linear_regression/
-│           ├── linear_regression.ipynb          # Team: simple linear regression (Breast Cancer Wisconsin)
-│           └── data.csv
-├── Lab03/
-│   ├── HOUSEPRICE_multiple_Regeression.ipynb    # Section: multiple linear regression (King County)
-│   ├── Polynomial_Regression2.ipynb             # Section: polynomial regression (Insurance)
-│   ├── kc_house_data.csv
-│   ├── insurance.csv
-│   └── team/
-│       ├── multiple_linear_regression/
-│       │   ├── multi_features.ipynb             # Team: multiple linear regression (Breast Cancer Wisconsin)
-│       │   └── data.csv
-│       └── polynomial_regression/
-│           ├── Polynomial.ipynb                 # Team: polynomial regression (Breast Cancer Wisconsin)
-│           └── data.csv
-├── Lab04/
-│   ├── Logistic Regression.ipynb                # Binary classification (Breast Cancer Wisconsin)
-│   └── data.csv
-├── Lab05/
-│   ├── decision_tree_classifier_tutorial.ipynb  # Decision trees, ensembles, and tuning
-│   └── car_evaluation.csv
+├── section/                                       # Section / lecture material
+│   ├── Lab01/
+│   │   ├── Lab 1.ipynb                            # Preprocessing (Titanic)
+│   │   └── Titanic.csv
+│   ├── Lab02/
+│   │   ├── lab2-HOUSEPRICE_LinearRegression.ipynb # Simple linear regression (King County)
+│   │   └── kc_house_data.csv
+│   ├── Lab03/
+│   │   ├── HOUSEPRICE_multiple_Regeression.ipynb  # Multiple linear regression (King County)
+│   │   ├── Polynomial_Regression2.ipynb           # Polynomial regression (Insurance)
+│   │   ├── insurance.csv
+│   │   └── kc_house_data.csv
+│   ├── Lab04/
+│   │   └── Lab4-logistic_regression_clean -27.ipynb   # Logistic regression (Iris)
+│   ├── Lab05/
+│   │   ├── decision_tree_classifier_tutorial.ipynb    # Decision trees (Car Evaluation)
+│   │   └── car_evaluation.csv
+│   ├── Lab06/
+│   │   ├── naive_bayes_.ipynb                     # Naive Bayes (Adult Income)
+│   │   ├── knn_.ipynb                             # KNN (Adult Income)
+│   │   └── adult.csv
+│   └── Lab07/
+│       └── Support Vector Machine.ipynb           # SVM (Breast Cancer)
+│
+├── team_project/                                  # Team deliverables
+│   ├── data_regression/
+│   │   └── data.csv                               # Breast Cancer Wisconsin (shared)
+│   ├── data_classification/
+│   │   ├── data.csv                               # Breast Cancer Wisconsin (shared)
+│   │   └── Crop_recommendation.csv                # Crop Recommendation (shared)
+│   │
+│   ├── Lab02/
+│   │   └── breast_cancer_linear_regression/
+│   │       └── linear_regression.ipynb
+│   ├── Lab03/
+│   │   ├── multiple_linear_regression/
+│   │   │   └── multi_features.ipynb
+│   │   └── polynomial_regression/
+│   │       └── Polynomial.ipynb
+│   ├── Lab04/
+│   │   ├── breast_cancer_logistic_regression/
+│   │   │   └── Logistic Regression.ipynb
+│   │   └── crop_recommend_logistic_regression/
+│   │       └── Crop_recommendation Logistic Regression.ipynb
+│   ├── Lab05/
+│   │   ├── breast_cancer_decision_tree/
+│   │   │   ├── data.csv
+│   │   │   └── decision_tree.ipynb
+│   │   └── crop_recommend_desicion_tree/
+│   │       └── Decision_Tree_Crop.ipynb
+│   ├── Lab06/
+│   │   ├── breast_cancer_naive-KNN/
+│   │   │   └── Naive_Bayes_KNN.ipynb
+│   │   └── crop_recommend_naive-KNN/
+│   │       └── Naive_Bayes_KNN_Crop.ipynb
+│   └── Lab07/
+│       ├── breast_cancer_svm/
+│       │   └── SVM.ipynb
+│       └── crop_recommend_svm/
+│           └── SVM_Crop.ipynb
+│
 ├── requirements.txt
 └── README.md
 ```
 
+## Shared Datasets
+
+Team notebooks reference the shared datasets with relative paths, so a single copy serves every lab.
+
+| Dataset | Path | Shape | Used by |
+|---|---|---:|---|
+| Breast Cancer Wisconsin (WDBC) | `team_project/data_regression/data.csv` | 569 × 33 | Lab 02–03 regression notebooks |
+| Breast Cancer Wisconsin (WDBC) | `team_project/data_classification/data.csv` | 569 × 33 | Lab 04, 06, 07 classification notebooks |
+| Crop Recommendation | `team_project/data_classification/Crop_recommendation.csv` | 2,200 × 8 | Lab 04–07 crop classification notebooks |
+| Breast Cancer Wisconsin (local copy) | `team_project/Lab05/breast_cancer_decision_tree/data.csv` | 569 × 33 | Lab 05 decision-tree notebook |
+
+Section datasets live next to their notebooks: `Titanic.csv`, `kc_house_data.csv`, `insurance.csv`, `car_evaluation.csv`, and `adult.csv`.
+
 ## Labs
 
-### Lab 01 — Data Preprocessing
+### Lab 01 — Data Preprocessing (Titanic)
 
-- **Section notebook (`Lab 1.ipynb`)** — preprocessing on the Titanic dataset (as covered in the section): median/mode imputation, dropping `Cabin`, one-hot encoding, train/test split, and scaling.
-- **Team notebook (`team/preprocessing.ipynb`)** — the same preprocessing workflow applied to `data.csv` (Breast Cancer Wisconsin, 569 rows × 33 columns). **Task:** clean unused columns (`id`, `Unnamed: 32`), check missing/duplicate values, encode `diagnosis` (`M → 0`, `B → 1`), split into train/test sets, and scale features with `StandardScaler`.
+- **Section (`section/Lab01/Lab 1.ipynb`)** — perform preprocessing on the Titanic dataset: median imputation for `Age`, mode imputation for `Embarked`, drop `Cabin`, one-hot encode `Embarked` and `Sex`, drop unused identifier columns, then split into train/test sets and scale the features.
+
+Team work in the restructured project starts at Lab 02.
 
 ### Lab 02 — Simple Linear Regression
 
-- **Section notebook (`lab2-HOUSEPRICE_LinearRegression.ipynb`)** — simple linear regression on King County house sales (section material).
+- **Section (`section/Lab02/lab2-HOUSEPRICE_LinearRegression.ipynb`)** — predict King County house prices from `sqft_living` using a single-feature `LinearRegression`, with EDA and regression plots.
+- **Team (`team_project/Lab02/breast_cancer_linear_regression/linear_regression.ipynb`)** — simple linear regression on Breast Cancer Wisconsin using `radius_mean` to predict `area_mean`, including EDA, a 60/40 split, and MAE/MSE/RMSE/R² evaluation.
 
-**Team notebooks (`team/`):**
-
-| Folder / Notebook | Dataset | Task |
-|---|---|---|
-| `USA_Housing/USA_Housing_LinearRegression.ipynb` | `USA_Housing.csv` | Simple linear regression (original team work, kept as-is) |
-| `breast_cancer_preprocessing/pre_processing.ipynb` | `data.csv` (Breast Cancer Wisconsin) | Preprocessing and EDA (inspection, cleaning, encoding, distributions, scatter plots) |
-| `breast_cancer_linear_regression/linear_regression.ipynb` | `data.csv` (Breast Cancer Wisconsin) | Simple linear regression (`radius_mean → area_mean`) with EDA, split, model, MAE/MSE/RMSE, R² |
-
-The team notebooks follow the same lab workflow taught in section: load/inspect, clean, EDA, train/test split, `LinearRegression`, and evaluation (MAE/MSE/RMSE/R²).
+| Result | Value |
+|---|---:|
+| Train R² | 0.9737 |
+| Test R² | 0.9767 |
+| MAE | 33.77 |
+| RMSE | 49.57 |
 
 ### Lab 03 — Multiple & Polynomial Regression
 
-- **Section notebooks** — the lecture material: `HOUSEPRICE_multiple_Regeression.ipynb` (King County multiple regression) and `Polynomial_Regression2.ipynb` (insurance polynomial regression).
+**Section**
 
-**Team notebooks (`team/`, using `data.csv` — Breast Cancer Wisconsin):**
+- `section/Lab03/HOUSEPRICE_multiple_Regeression.ipynb` — multiple linear regression on King County housing (`price` target).
+- `section/Lab03/Polynomial_Regression2.ipynb` — degree-3 polynomial regression on medical insurance charges (`charges` target), with scaling and a 75/25 split.
 
-| Folder / Notebook | Approach | Features / Target |
+**Team** — both notebooks use Breast Cancer Wisconsin and predict `area_mean`:
+
+| Folder / Notebook | Approach | Features |
 |---|---|---|
-| `multiple_linear_regression/multi_features.ipynb` | Multiple linear regression | `radius_mean`, `texture_mean`, `perimeter_mean` → `area_mean` |
-| `polynomial_regression/Polynomial.ipynb` | Polynomial regression (degree 3) | `radius_mean`, `texture_mean`, `perimeter_mean`, `smoothness_mean` → `area_mean` |
+| `Lab03/multiple_linear_regression/multi_features.ipynb` | Multiple linear regression | `radius_mean`, `texture_mean`, `perimeter_mean` → `area_mean` |
+| `Lab03/polynomial_regression/Polynomial.ipynb` | Polynomial regression (degree 3) | `radius_mean`, `texture_mean`, `perimeter_mean`, `smoothness_mean` → `area_mean` |
 
-- **Multiple regression:** load/select features, train/test split, fit `LinearRegression`, inspect coefficients, compare actual vs. predicted, evaluate with MSE/R².
-- **Polynomial regression:** select features, train/test split, scale with `StandardScaler`, expand with `PolynomialFeatures`, fit `LinearRegression`, evaluate with MAE and R².
+| Model | Train R² | Test R² | MAE |
+|---|---:|---:|---:|
+| Multiple linear regression | 0.9743 | 0.9773 | — |
+| Polynomial regression (deg. 3) | 0.9985 | 0.9980 | 7.91 |
 
-> **Why `area_mean` as a regression target?** The session taught regression (predicting a continuous value). Using `area_mean` keeps the task as regression while practicing on the same breast cancer dataset used in Lab 04.
+> **Leakage trap:** `area_mean` is almost a deterministic function of `radius_mean` and `perimeter_mean`, so the very high R² values mostly reflect that geometric relationship rather than a hard predictive problem. The notebooks call this out explicitly.
 
-### Lab 04 — Logistic Regression (Breast Cancer Diagnosis)
+### Lab 04 — Logistic Regression
 
-An introduction to **binary classification** using the Breast Cancer Wisconsin dataset (`data.csv`, 569 rows × 33 columns).
+**Section (`section/Lab04/Lab4-logistic_regression_clean -27.ipynb`)** — a compact binary-classification walkthrough on the built-in Iris dataset: decide whether a flower is *virginica* from petal width, inspect the sigmoid curve, and evaluate the model.
 
-- Target: `diagnosis`, mapped `M → 0` (malignant) and `B → 1` (benign)
-- Feature: `radius_mean` (single predictor) — the notebook also inspects nulls and duplicates during EDA
-- Stratified 75/25 split (`random_state=42`): 426 training and 143 test samples
-- Fits `LogisticRegression`, inspects the learned decision boundary, and evaluates with accuracy, confusion matrix, and classification report
-- Visualizes the sigmoid probability curve with the 0.5 threshold and boundary line
-- Demonstrates inference on a new measurement (`radius_mean = 14.5` → benign, probability 0.550)
+**Team**
 
-| Result | Value |
-|---|---|
-| Weight (w) / bias (b) | −1.029 / 15.125 |
-| Decision boundary (`radius_mean`) | 14.70 |
-| Test accuracy | 0.8601 |
-| Confusion matrix | `[[42, 11], [9, 81]]` |
-| F1 (malignant / benign) | 0.81 / 0.89 |
+| Folder / Notebook | Dataset | Task | Test accuracy |
+|---|---|---|---:|
+| `Lab04/breast_cancer_logistic_regression/Logistic Regression.ipynb` | Breast Cancer Wisconsin | `radius_mean` → `diagnosis` (M = 0, B = 1) | 0.8601 |
+| `Lab04/crop_recommend_logistic_regression/Crop_recommendation Logistic Regression.ipynb` | Crop Recommendation | Multi-class crop prediction (Sara Ahmed's work) | 0.9691 |
 
-> **Note:** The `diagnosis` mapping (0 = malignant, 1 = benign) means `predict_proba[:, 1]` is the probability of *benign*. The plot legend in the notebook currently labels this curve as `P(malignant | x)`; adjust the label if you present the figure.
+The breast-cancer notebook uses a stratified 75/25 split and reports a confusion matrix, classification report, decision boundary, and sigmoid plot. The crop notebook reports macro F1 = 0.9688 across 22 crop classes.
 
-### Lab 05 — Decision Trees & Ensemble Methods (Car Evaluation)
+### Lab 05 — Decision Trees
 
-The most extensive lab: an end-to-end classification study on the Car Evaluation dataset (`car_evaluation.csv`, 1,728 rows × 7 columns), adapted from a Kaggle tutorial.
+**Section (`section/Lab05/decision_tree_classifier_tutorial.ipynb`)** — the Car Evaluation tutorial: ordinal encoding, Gini/entropy baselines, `GridSearchCV`, decision-tree visualisation, and comparison with logistic regression and random forests.
 
-**Dataset and preparation**
+**Team**
 
-- Features: `buying`, `maint`, `doors`, `persons`, `lug_boot`, `safety`; target: `class`
-- Target distribution is imbalanced: `unacc` 1,210, `acc` 384, `good` 69, `vgood` 65; no missing values
-- 80/20 split (`random_state=42`): 1,382 training and 346 test rows
-- Ordinal encoding with `category_encoders.OrdinalEncoder`
-- SMOTE oversampling explored to balance the training classes (975 samples per class)
+| Folder / Notebook | Dataset | Approach | Test accuracy |
+|---|---|---|---:|
+| `Lab05/breast_cancer_decision_tree/decision_tree.ipynb` | Breast Cancer Wisconsin | Tuned decision tree, logistic regression, random forest | DT 0.9386 · LogReg 0.9825 · RF 0.9649 |
+| `Lab05/crop_recommend_desicion_tree/Decision_Tree_Crop.ipynb` | Crop Recommendation | Depth tuning by 5-fold CV (`max_depth=12`) | 0.9773 |
 
-**Modeling and tuning**
+**Breast-cancer tuning details**
 
-- Two baseline `DecisionTreeClassifier` models (`gini` and `entropy`, both `max_depth=3`) with tree visualizations via Graphviz
-- `GridSearchCV` over 126 decision-tree configurations (5-fold CV)
-- Additional tuned baselines: `LogisticRegression` (24 configurations) and `RandomForestClassifier` (216 configurations)
-- Confusion matrices, classification reports, and a multi-class ROC/AUC plot for model comparison
+| Model | Best parameters | CV accuracy | Train | Test |
+|---|---|---:|---:|---:|
+| Decision tree | `entropy`, `max_depth=6`, `min_samples_split=2`, `min_samples_leaf=1` | 0.9473 | 0.9956 | 0.9386 |
+| Logistic regression | `C=0.1`, `penalty=l2`, `solver=liblinear` | 0.9758 | 0.9824 | **0.9825** |
+| Random forest | `entropy`, `max_depth=8`, `n_estimators=100` | 0.9626 | 1.0000 | 0.9649 |
 
-| Model | Best parameters (tuned models) | CV accuracy | Test accuracy |
-|---|---|---:|---:|
-| Decision tree — Gini (`max_depth=3`) | — | — | 0.8179 |
-| Decision tree — Entropy (`max_depth=3`) | — | — | 0.8179 |
-| Decision tree — tuned | `entropy`, `max_depth=8`, `min_samples_split=10` | 0.9262 | **0.9422** |
-| Logistic regression — tuned | `C=1`, `penalty=l2`, `solver=saga` | 0.7721 | 0.7543 |
-| Random forest — tuned | `entropy`, `max_depth=20`, `n_estimators=200` | 0.9667 | **0.9682** |
-
-The tuned decision tree trains at 0.9327 vs. 0.9422 on test data, so it shows no sign of overfitting. The tuned random forest reaches 0.9682 on test but 1.0 on train, indicating it memorizes the training set.
-
-> **Note:** SMOTE-resampled arrays are computed but the reported models are fitted on the original training split. Re-running the comparison with `X_train_resampled` / `y_train_resampled` would make the balancing step effective.
+The crop notebook selects `max_depth=12` by cross-validation (mean CV accuracy 0.9801) and reaches 0.9773 on the held-out test set.
 
 ### Lab 06 — Naive Bayes and K-Nearest Neighbors
 
-[Open the Lab 06 notebook](Lab06/Naive%20Bayes%20and%20KNN.ipynb) and run all cells. It reads `Lab04/data.csv`, compares Gaussian Naive Bayes and scaled KNN on a shared test split, and uses five-fold cross-validation on the training split to select the number of neighbors.
+**Section**
 
-## Models & Metrics
+- `section/Lab06/naive_bayes_.ipynb` — predict Adult Income (`>50K` vs `<=50K`) with Gaussian Naive Bayes.
+- `section/Lab06/knn_.ipynb` — the same problem with KNN, including a search for the best `k`.
 
-### Regression (team, Breast Cancer Wisconsin)
+**Team** — each notebook compares a scaled Gaussian NB pipeline against a scaled KNN pipeline tuned with `GridSearchCV` over odd `k` values, then compares them on a held-out test set.
 
-| Model | Lab | Dataset (rows) | Target / Notes |
-|---|---|---|---|
-| Simple Linear Regression | 02 (team) | Breast Cancer (569) | `radius_mean` → `area_mean` (R² ≈ 0.977 test) |
-| Multiple Linear Regression | 03 (team) | Breast Cancer (569) | 3 features → `area_mean` (R² ≈ 0.977 test) |
-| Polynomial Regression (deg. 3) | 03 (team) | Breast Cancer (569) | 4 features → `area_mean` (R² ≈ 0.998 test) |
+| Dataset | Model | Selected k | CV accuracy | Test accuracy |
+|---|---|---:|---:|---:|
+| Breast Cancer | Gaussian NB | — | 0.9319 | 0.9400 |
+| Breast Cancer | KNN | 9 | 0.9695 | 0.9700 |
+| Crop Recommendation | Gaussian NB | — | 0.9945 | **0.9945** |
+| Crop Recommendation | KNN | 3 | 0.9739 | 0.9782 |
 
-### Classification
+### Lab 07 — Support Vector Machines
 
-| Model | Lab | Dataset (rows) | Test accuracy | Macro F1 |
-|---|---|---|---|---|
-| Logistic Regression (single feature) | 04 | Breast Cancer (569) | 0.8601 | 0.85 |
-| Decision Tree — tuned | 05 | Car Evaluation (1,728) | 0.9422 | 0.7791 |
-| Random Forest — tuned | 05 | Car Evaluation (1,728) | 0.9682 | 0.9024 |
-| Logistic Regression — tuned | 05 | Car Evaluation (1,728) | 0.7543 | — |
+**Section (`section/Lab07/Support Vector Machine.ipynb`)** — an RBF-kernel SVM pipeline on Breast Cancer with SMOTE, `StandardScaler`, PCA (2 components), and a decision-boundary plot.
+
+**Team**
+
+| Folder / Notebook | Dataset | Pipeline | Test accuracy |
+|---|---|---|---:|
+| `Lab07/breast_cancer_svm/SVM.ipynb` | Breast Cancer Wisconsin | SMOTE → scaling → PCA(2) → `SVC(kernel="rbf", C=1)` | 0.9825 |
+| `Lab07/crop_recommend_svm/SVM_Crop.ipynb` | Crop Recommendation | SMOTE → scaling → `SVC(kernel="rbf", C=1)` | 0.9841 |
+
+Both notebooks also project the data onto two PCA components to visualise the decision boundary.
+
+## Results at a Glance
+
+### Regression (team)
+
+| Model | Lab | Dataset | Train R² | Test R² |
+|---|---|---|---:|---:|
+| Simple linear regression | 02 | Breast Cancer (569) | 0.9737 | 0.9767 |
+| Multiple linear regression | 03 | Breast Cancer (569) | 0.9743 | 0.9773 |
+| Polynomial regression (deg. 3) | 03 | Breast Cancer (569) | 0.9985 | 0.9980 |
+
+### Classification (team)
+
+| Model | Lab | Dataset | Test accuracy | Macro F1 |
+|---|---|---|---:|---:|
+| Logistic regression (single feature) | 04 | Breast Cancer (569) | 0.8601 | 0.85 |
+| Logistic regression (multi-class) | 04 | Crop Recommendation (2,200) | 0.9691 | 0.9688 |
+| Decision tree (tuned) | 05 | Breast Cancer (569) | 0.9386 | 0.9330 |
+| Logistic regression (tuned) | 05 | Breast Cancer (569) | **0.9825** | — |
+| Random forest (tuned) | 05 | Breast Cancer (569) | 0.9649 | — |
+| Decision tree (tuned) | 05 | Crop Recommendation (2,200) | 0.9773 | 0.98 |
+| Gaussian Naive Bayes | 06 | Breast Cancer (569) | 0.9400 | 0.93 |
+| KNN (`k=9`) | 06 | Breast Cancer (569) | 0.9700 | 0.96 |
+| Gaussian Naive Bayes | 06 | Crop Recommendation (2,200) | **0.9945** | 0.9945 |
+| KNN (`k=3`) | 06 | Crop Recommendation (2,200) | 0.9782 | 0.9781 |
+| SVM (RBF) | 07 | Breast Cancer (569) | 0.9825 | 0.98 |
+| SVM (RBF) | 07 | Crop Recommendation (2,200) | 0.9841 | 0.9840 |
 
 ## Tech Stack
 
@@ -206,7 +268,7 @@ The tuned decision tree trains at 0.9327 vs. 0.9422 on test data, so it shows no
 | Matplotlib / seaborn | Visualization and EDA |
 | scikit-learn | Preprocessing, splitting, models, and grid search |
 | category_encoders | Ordinal encoding of categorical features |
-| imbalanced-learn | SMOTE oversampling for imbalanced classes |
+| imbalanced-learn | SMOTE oversampling and pipelines |
 | Graphviz | Rendering decision-tree diagrams |
 | Jupyter Notebook | Experimentation and reporting |
 
@@ -233,13 +295,18 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Then open any notebook under `Lab01/` through `Lab05/`. Datasets are stored alongside their notebooks, so run cells from the notebook's own directory (or update the file paths) to load the CSVs.
+Then open any notebook under `section/` or `team_project/` and run all cells.
 
-> **Reproducibility notes**
-> - `Lab04/Logistic Regression.ipynb` reads its CSV from a machine-specific absolute path (`C:\Users\LOQ\Downloads\archive (3)\data.csv`). Change it to `pd.read_csv("data.csv")` to use the repository copy.
-- Team notebooks in Labs 01–03 use the same `data.csv` (Breast Cancer Wisconsin) as Lab 04. Each team notebook includes a short dataset/task definition at the top and keeps the technique taught in that lab. Section notebooks are kept as delivered in the lecture/section.
-> - `Lab05/decision_tree_classifier_tutorial.ipynb` contains Google Colab mount/`cd` cells and in-notebook `!pip install` calls. Skip those cells locally (or guard them) and rely on `requirements.txt`.
-> - Rendering the tree diagrams in Lab 05 requires the Graphviz **system** executable (`dot`) in addition to the Python package.
+> **Run notebooks from their own folder.** Team notebooks reference the shared datasets with relative paths such as `../../data_regression/data.csv` or `../../data_classification/Crop_recommendation.csv`. Launching Jupyter from the repository root and opening a notebook in place keeps those paths valid.
+
+## Reproducibility Notes
+
+- All `team_project/` notebooks have been executed end-to-end with the pinned environment; every dataset path resolves and no notebook depends on a machine-specific absolute path.
+- `team_project/data_classification/` holds only the shared CSVs. Sara Ahmed's crop logistic-regression notebook lives in `team_project/Lab04/crop_recommend_logistic_regression/` and reads the shared CSV via a relative path.
+- `team_project/Lab05/breast_cancer_decision_tree/` keeps its own `data.csv` copy because the notebook loads a local `DATA_PATH`; the other team notebooks use the shared datasets.
+- `section/Lab07/Support Vector Machine.ipynb` still reads `breast-cancer.csv` from an absolute Windows path (`c:\Users\RoWaD\...`). Update that line to a local path before running it.
+- `section/Lab05/decision_tree_classifier_tutorial.ipynb` contains Google Colab mount/`cd` cells and in-notebook `!pip install` calls. Skip those cells locally (or guard them) and rely on `requirements.txt`.
+- Rendering the tree diagrams requires the Graphviz **system** executable (`dot`) in addition to the Python package.
 
 ## Evaluation
 
@@ -251,12 +318,12 @@ Models are assessed with standard metrics appropriate to each task:
 - **MSE / RMSE** — mean squared error and its square root
 - **R² score** — proportion of variance explained, reported for train and test sets
 
-**Classification (Labs 04–05)**
+**Classification (Labs 04–07)**
 
 - **Accuracy** — proportion of correct predictions
 - **Confusion matrix** — breakdown of true/false positives and negatives
 - **Precision / Recall / F1** — per-class performance, plus macro and weighted averages
-- **ROC / AUC** — multi-class discrimination, plotted with a one-vs-rest strategy
+- **ROC / AUC** — one-vs-rest discrimination for multi-class problems
 
 ---
 
@@ -269,16 +336,15 @@ This project was designed, implemented, and reviewed by a team of six contributo
 | **Asser Mohammed** | [@asaerxd6767](https://github.com/asaerxd6767) | Repository setup, Lab 02 house-price notebooks, Lab 03 modeling, version control |
 | **Habiba Mahmoud** | [@habibamahmoud13](https://github.com/habibamahmoud13) | Dataset sourcing and preprocessing |
 | **Mostafa Aiman** | [@mostafaelwazzany](https://github.com/mostafaelwazzany) | Exploratory data analysis and visualization |
-| **Sara Ahmed** | [@Sarsoour](https://github.com/Sarsoour) | Lab 03 modeling and preprocessing |
+| **Sara Ahmed** | [@Sarsoour](https://github.com/Sarsoour) | Lab 03 modeling and preprocessing, Lab 04 crop logistic regression |
 | **Akaber Ahmed** | [@ahmedakaber](https://github.com/ahmedakaber6-coder) | Data cleaning and documentation |
-| **Steven Mounir** | — | Model evaluation and reporting |
-
+| **Steven Mounir** | [@stevenmounir](https://github.com/stevenmounir) | Model evaluation and reporting |
 
 ---
 
 ### Commit History
 
-The project’s commit history is summarized below by contributor, linked GitHub profile, and total number of commits recorded in the repository.
+The project's commit history is summarized below by contributor, linked GitHub profile, and total number of commits recorded in the repository.
 
 | Contributor | GitHub Profile | Number of Commits |
 |---|---|---:|
@@ -286,7 +352,7 @@ The project’s commit history is summarized below by contributor, linked GitHub
 | <img src="https://github.com/habibamahmoud13.png" width="80" alt="Habiba Mahmoud's GitHub avatar" /> | [@habibamahmoud13](https://github.com/habibamahmoud13) | ![Habiba's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Ahabibamahmoud13&query=%24.total_count&label=commits) |
 | <img src="https://github.com/asaerxd6767.png" width="80" alt="Asser Mohammed's GitHub avatar" /> | [@asaerxd6767](https://github.com/asaerxd6767) | ![Asser's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Aasaerxd6767&query=%24.total_count&label=commits) |
 | <img src="https://github.com/Sarsoour.png" width="80" alt="Sara Ahmed's GitHub avatar" /> | [@Sarsoour](https://github.com/Sarsoour) | ![Sara's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253ASarsoour&query=%24.total_count&label=commits) |
-| <img src="https://github.com/ahmedakaber6-coder.png" width="80" alt="Akaber ahmed's GitHub avatar" /> | [@ahmedakaber6-coder](https://github.com/ahmedakaber6-coder) | ![Mostafa's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253ahmedakaber6-coder&query=%24.total_count&label=commits) |
-| **Steven Mounir** | — | No linked GitHub profile to attribute commits |
+| <img src="https://github.com/ahmedakaber6-coder.png" width="80" alt="Akaber Ahmed's GitHub avatar" /> | [@ahmedakaber6-coder](https://github.com/ahmedakaber6-coder) | ![Akaber's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Aahmedakaber6-coder&query=%24.total_count&label=commits) |
+| <img src="https://github.com/stevenmounir.png" width="80" alt="Steven Mounir's GitHub avatar" /> | [@stevenmounir](https://github.com/stevenmounir) | ![Steven's commits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Drepo%253Aasaerxd6767%252FML-Project%2Bauthor%253Astevenmounir&query=%24.total_count&label=commits) |
 
 *Coursework repository for the Machine Learning practical track.*
